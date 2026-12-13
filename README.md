@@ -1,141 +1,226 @@
-# Bengaluru Ride Fare Prediction and Analysis
+# 🚖 Bengaluru Ola Ride Fare Prediction and Analysis
 
-## Project Overview
+### Data Science | Exploratory Data Analysis | Machine Learning | Python
 
-This project focuses on analyzing ride-booking data from Bengaluru and developing machine learning models to predict ride fares.
+An end-to-end Data Science and Machine Learning project focused on analyzing Bengaluru Ola ride-booking data, discovering meaningful patterns, understanding fare behavior, and predicting ride booking values using Machine Learning algorithms.
 
-The project explores different factors that influence ride fares, including ride distance, vehicle type, pickup and drop locations, booking time, and other ride-related attributes.
+The project combines **Exploratory Data Analysis (EDA), Data Visualization, Data Preprocessing, and Predictive Modeling** to explore the factors influencing ride fares.
 
-The goal is to perform Exploratory Data Analysis (EDA), identify useful patterns, and build predictive models that estimate the booking value of a ride.
+---
 
-## Objectives
+## 📌 Project Overview
 
-- Analyze ride-booking patterns in Bengaluru.
-- Understand the factors affecting ride fares.
-- Identify trends based on vehicle type, distance, time, and location.
-- Perform data cleaning and preprocessing.
-- Visualize important patterns and relationships.
-- Build machine learning models to predict booking value.
-- Compare model performance using evaluation metrics.
+Ride-hailing platforms generate large amounts of booking data every day. Analyzing this data can help identify pricing patterns, understand customer booking behavior, and estimate ride fares.
 
-## Project Structure
+This project explores Bengaluru Ola ride-booking data to:
+
+- Analyze ride-booking patterns and trends.
+- Understand the relationship between ride distance and booking value.
+- Compare average booking values across vehicle types.
+- Identify peak booking hours and demand patterns.
+- Explore relationships between numerical variables.
+- Build Machine Learning models to predict ride booking values.
+- Evaluate model performance using standard regression metrics.
+
+**Primary Objective:** Develop a Machine Learning model that predicts ride booking value based on available ride-related features.
+
+---
+
+## 🎯 Project Objectives
+
+1. Perform Exploratory Data Analysis on Bengaluru Ola booking data.
+2. Understand booking status and vehicle-type distributions.
+3. Analyze ride distance and booking value relationships.
+4. Identify hourly and daily booking trends.
+5. Visualize important patterns using Python libraries.
+6. Prepare data for Machine Learning.
+7. Implement and compare regression algorithms.
+8. Evaluate prediction accuracy using MAE, RMSE, and R².
+
+---
+
+## 🛠️ Technologies & Tools Used
+
+| Category | Technologies |
+|---|---|
+| Programming Language | Python |
+| Data Manipulation | Pandas, NumPy |
+| Data Visualization | Matplotlib, Seaborn |
+| Machine Learning | Scikit-learn |
+| Algorithms | Linear Regression, Random Forest Regressor |
+| Development Environment | Jupyter Notebook, VS Code |
+| Version Control | Git, GitHub |
+
+---
+
+## 📂 Project Structure
 
 ```text
 ride-fare-prediction-and-analysis/
 │
 ├── data/
-│   └── Bengaluru_Ride_Hailing_Realistic_Synthetic_Case_Study.csv
+│   └── Bengaluru_Ola_Booking_Data_Educational_Fare_updated.csv
 │
 ├── notebooks/
 │   └── Bengaluru_Ola_FDS_Fare_Analysis_Prediction_Final.ipynb
 │
 ├── images/
+│   ├── Actual_vs_predicted_bookingvalue.png
+│   ├── Avg_bookingvalue_by_Hour.png
+│   ├── Avg_bookingvalue_by_vehicletype.png
+│   ├── booking_status_distribution.png
+│   ├── correlation_heatmap.png
+│   ├── distribution_booking_value.png
+│   ├── distribution_of_ride_distance.png
+│   ├── prediction_of_errordetection_in_predicted_value.png
+│   ├── random_forest_features.png
+│   ├── ridedistance_vs_bookingvalue.png
+│   └── success_ride_by_vehicletype.png
 │
 ├── README.md
 ├── requirements.txt
 └── .gitignore
 ```
 
-## Dataset Description
+---
 
-The dataset contains ride-booking information related to Bengaluru, including booking details, ride distance, vehicle categories, pickup and drop locations, customer and driver ratings, and booking value.
+## 📊 Exploratory Data Analysis (EDA)
 
-### Key Features
+The project explores several aspects of ride-booking data.
 
-| Feature | Description |
+### 1. Booking Status Distribution
+
+Analyzes the distribution of successful, cancelled, and other booking statuses.
+
+![Booking Status Distribution](images/booking_status_distribution.png)
+
+### 2. Ride Distance Distribution
+
+Examines the distribution of ride distances to understand trip patterns.
+
+![Ride Distance Distribution](images/distribution_of_ride_distance.png)
+
+### 3. Booking Value Distribution
+
+Analyzes how booking values are distributed across rides.
+
+![Booking Value Distribution](images/distribution_booking_value.png)
+
+### 4. Ride Distance vs Booking Value
+
+Explores the relationship between ride distance and booking value.
+
+![Ride Distance vs Booking Value](images/ridedistance_vs_bookingvalue.png)
+
+### 5. Average Booking Value by Vehicle Type
+
+Compares average booking values across different vehicle categories.
+
+![Average Booking Value by Vehicle Type](images/Avg_bookingvalue_by_vehicletype.png)
+
+### 6. Average Booking Value by Hour
+
+Identifies hourly variations in average booking values.
+
+![Average Booking Value by Hour](images/Avg_bookingvalue_by_Hour.png)
+
+### 7. Correlation Heatmap
+
+Visualizes correlations between numerical features.
+
+![Correlation Heatmap](images/correlation_heatmap.png)
+
+### 8. Successful Rides by Vehicle Type
+
+Examines successful ride distributions across vehicle categories.
+
+![Successful Rides by Vehicle Type](images/success_ride_by_vehicletype.png)
+
+---
+
+## 🤖 Machine Learning – Ride Fare Prediction
+
+The main objective is to predict the `Booking Value` using regression algorithms.
+
+### Models Implemented
+
+**1. Linear Regression**
+
+- Used as a baseline regression model.
+- Learns linear relationships between input features and booking value.
+- Provides a reference for comparing model performance.
+
+**2. Random Forest Regressor**
+
+- Uses multiple decision trees to make predictions.
+- Captures complex relationships between input features.
+- Helps identify important features influencing predictions.
+
+### Model Evaluation Metrics
+
+The models are evaluated using:
+
+| Metric | Description |
 |---|---|
-| Booking ID | Unique identifier for each booking |
-| Booking Status | Status of the ride booking |
-| Vehicle Type | Category of vehicle selected |
-| Pickup Location | Ride pickup location |
-| Drop Location | Ride destination |
-| Ride Distance | Total ride distance |
-| Booking Value | Total booking amount |
-| Payment Method | Mode of payment |
-| Driver Ratings | Rating given to the driver |
-| Customer Rating | Customer rating |
-| Avg VTAT | Average Vehicle Time at Arrival |
-| Avg CTAT | Average Customer Time at Arrival |
+| MAE | Mean Absolute Error |
+| RMSE | Root Mean Squared Error |
+| R² Score | Coefficient of Determination |
 
-## Technologies Used
+### Actual vs Predicted Booking Values
 
-- **Python** – Programming language
-- **Pandas** – Data manipulation and analysis
-- **NumPy** – Numerical operations
-- **Matplotlib** – Data visualization
-- **Seaborn** – Statistical visualization
-- **Scikit-learn** – Machine learning
-- **Jupyter Notebook** – Development environment
+Compares actual booking values with model predictions.
 
-## Exploratory Data Analysis (EDA)
+![Actual vs Predicted](images/Actual_vs_predicted_bookingvalue.png)
 
-The following analyses are performed:
+### Random Forest Feature Importance
 
-- Distribution of booking statuses.
-- Analysis of different vehicle categories.
-- Distribution of booking values.
-- Ride distance analysis.
-- Relationship between ride distance and booking value.
-- Fare comparison across vehicle types.
-- Hourly and daily booking trends.
-- Pickup and drop location analysis.
-- Correlation analysis between numerical features.
+Highlights the relative importance of features used by the Random Forest model.
 
-## Data Preprocessing
+![Feature Importance](images/random_forest_features.png)
 
-The preprocessing stage includes:
+### Prediction Error Analysis
 
-- Checking missing values.
-- Handling duplicate records.
-- Converting categorical variables into numerical representations.
-- Selecting relevant features.
-- Preparing training and testing datasets.
+Examines prediction errors to understand model performance.
 
-## Machine Learning Models
+![Prediction Error Analysis](images/prediction_of_errordetection_in_predicted_value.png)
 
-The following regression algorithms are used:
+---
 
-1. **Linear Regression**
-2. **Random Forest Regressor**
+## ⚙️ Installation and Setup
 
-The models are trained to predict the `Booking Value` based on selected ride-related features.
+Follow these steps to run the project on your local machine.
 
-## Model Evaluation
-
-Model performance is evaluated using:
-
-- **MAE (Mean Absolute Error)**
-- **RMSE (Root Mean Squared Error)**
-- **R² Score**
-
-The models are compared to understand their prediction accuracy and overall performance.
-
-Additional visualizations include:
-- Actual vs Predicted Values
-- Residual Analysis
-- Feature Importance
-
-## Installation and Setup
-
-### 1. Clone the Repository
+### Step 1: Clone the Repository
 
 ```bash
 git clone https://github.com/ShaikTabrez127/ride-fare-prediction-and-analysis.git
 ```
 
-### 2. Navigate to the Project Directory
+### Step 2: Navigate to the Project Directory
 
 ```bash
 cd ride-fare-prediction-and-analysis
 ```
 
-### 3. Install Dependencies
+### Step 3: Create a Virtual Environment (Recommended)
+
+```bash
+python -m venv venv
+```
+
+Activate it on Windows:
+
+```bash
+venv\Scripts\activate
+```
+
+### Step 4: Install Dependencies
 
 ```bash
 pip install -r requirements.txt
 ```
 
-### 4. Run Jupyter Notebook
+### Step 5: Launch Jupyter Notebook
 
 ```bash
 jupyter notebook
@@ -143,22 +228,52 @@ jupyter notebook
 
 Open the notebook inside the `notebooks` folder and execute the cells.
 
-## Future Improvements
+---
 
-- Experiment with additional machine learning algorithms.
-- Improve prediction accuracy through hyperparameter tuning.
-- Perform more detailed geographical analysis.
-- Develop an interactive dashboard.
-- Build a simple web application for ride fare prediction.
+## 📈 Key Learning Outcomes
 
-## Author
+Through this project, I gained practical experience in:
 
-**Shaik Tabrez**
-
-- GitHub: [ShaikTabrez127](https://github.com/ShaikTabrez127)
-- LinkedIn: [Shaik Tabrez](https://www.linkedin.com/in/shaik-tabrez-5a5887316/)
-- LeetCode: [shaik_Tabrez_714](https://leetcode.com/u/shaik_Tabrez_714/)
+- Data cleaning and preprocessing.
+- Exploratory Data Analysis.
+- Statistical analysis and data visualization.
+- Identifying patterns in ride-booking data.
+- Regression-based Machine Learning.
+- Model evaluation and error analysis.
+- Feature importance interpretation.
+- Organizing and managing Data Science projects using Git and GitHub.
 
 ---
 
-⭐ If you find this project useful, consider giving it a star!
+## 🔮 Future Improvements
+
+- Experiment with additional regression algorithms.
+- Perform hyperparameter tuning.
+- Improve prediction accuracy.
+- Explore advanced feature engineering.
+- Develop an interactive fare prediction web application.
+- Deploy the trained Machine Learning model.
+
+---
+
+## 👨‍💻 Author
+
+**Shaik Tabrez**
+
+B.E. Computer Science and Engineering Student
+
+- GitHub: [@ShaikTabrez127](https://github.com/ShaikTabrez127)
+- Project Repository: [Ride Fare Prediction and Analysis](https://github.com/ShaikTabrez127/ride-fare-prediction-and-analysis)
+- LinkedIn: [Shaik Tabrez](https://www.linkedin.com/in/shaik-tabrez-5a5887316/)
+
+---
+
+## ⭐ Support
+
+If you find this project interesting or useful:
+
+- Give this repository a ⭐ on GitHub.
+- Explore the Jupyter Notebook.
+- Share your feedback and suggestions.
+
+**Thank you for visiting!**
